@@ -1,12 +1,26 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { HolaService } from './holaservice';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
-export class App {
-  protected readonly title = signal('primer-proyecto');
+export class App implements OnInit {
+  mensaje = 'Cargando...';
+
+  constructor(private holaService: HolaService) {}
+
+  ngOnInit(): void {
+    this.holaService.getHola().subscribe({
+      next: data => this.mensaje = data,
+      error: () => this.mensaje = 'Error al conectar con Spring Boot'
+    });
+  }
 }
+
+
+
+
